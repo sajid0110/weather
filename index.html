@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Information Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#eaf2ff;
+}
+
+.navbar{
+    height:70px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+}
+
+.search{
+    width:450px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:25px;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:220px;
+    height:calc(100vh - 70px);
+    background:white;
+    padding:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.sidebar li:hover{
+    background:#f3f3f3;
+}
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+.weather-grid{
+    display:grid;
+    grid-template-columns:2fr 1.2fr;
+    gap:20px;
+}
+
+.current-weather{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+}
+
+.current-weather h1{
+    font-size:70px;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    margin-top:20px;
+    gap:15px;
+}
+
+.detail-box{
+    background:#f7f9fc;
+    padding:15px;
+    border-radius:10px;
+}
+
+.map{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.map img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.forecast{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:15px;
+}
+
+.day{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+}
+
+.chart{
+    background:white;
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+    height:300px;
+}
+
+.news{
+    margin-top:25px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+}
+
+@media(max-width:1000px){
+    .weather-grid{
+        grid-template-columns:1fr;
+    }
+
+    .forecast{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .sidebar{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">🌦 Weather Portal</div>
+    <input class="search" placeholder="Search city...">
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<ul>
+<li>Current</li>
+<li>Hourly</li>
+<li>Details</li>
+<li>Maps</li>
+<li>Monthly</li>
+<li>Trends</li>
+<li>News</li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="weather-grid">
+
+<div class="current-weather">
+<h2>Dhaka, Bangladesh</h2>
+<h1>32°C</h1>
+<p>Partly Cloudy</p>
+
+<div class="details">
+
+<div class="detail-box">
+<h4>Air Quality</h4>
+<p>42</p>
+</div>
+
+<div class="detail-box">
+<h4>Wind</h4>
+<p>15 km/h</p>
+</div>
+
+<div class="detail-box">
+<h4>Humidity</h4>
+<p>75%</p>
+</div>
+
+<div class="detail-box">
+<h4>Visibility</h4>
+<p>10 km</p>
+</div>
+
+<div class="detail-box">
+<h4>Pressure</h4>
+<p>1012 hPa</p>
+</div>
+
+</div>
+</div>
+
+<div class="map">
+<img src="https://picsum.photos/700/400" alt="">
+</div>
+
+</div>
+
+<div class="forecast">
+
+<div class="day">Mon<br>31°C</div>
+<div class="day">Tue<br>30°C</div>
+<div class="day">Wed<br>29°C</div>
+<div class="day">Thu<br>32°C</div>
+<div class="day">Fri<br>33°C</div>
+<div class="day">Sat<br>31°C</div>
+<div class="day">Sun<br>30°C</div>
+
+</div>
+
+<div class="chart">
+<h2>Hourly Forecast Chart</h2>
+<p>Chart.js Graph এখানে যোগ হবে</p>
+</div>
+
+<div class="news">
+<h2>Weather News</h2>
+<p>Latest weather updates and alerts will appear here.</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
